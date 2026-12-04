@@ -1,0 +1,255 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #1b0b24 0%, #050508 70%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  padding: 2rem 1rem;
+  position: relative;
+}
+
+/* Capa de Hello Kittys cayendo */
+.fondo-kittys {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.kitty-cayendo {
+  position: absolute;
+  top: -80px;
+  user-select: none;
+  opacity: 0;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
+  animation: caerKitty linear infinite;
+}
+
+@keyframes caerKitty {
+  0% {
+    transform: translateY(0) translateX(0) rotate(var(--rot-inicio, -12deg));
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--opacidad, 0.85);
+  }
+  50% {
+    transform: translateY(52vh) translateX(var(--balanceo, 28px)) rotate(calc(var(--rot-inicio, -12deg) + 18deg));
+  }
+  88% {
+    opacity: var(--opacidad, 0.85);
+  }
+  100% {
+    transform: translateY(112vh) translateX(calc(var(--balanceo, 28px) * -0.4)) rotate(calc(var(--rot-inicio, -12deg) - 14deg));
+    opacity: 0;
+  }
+}
+
+.pagina {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.escena {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding-top: 5rem;
+  max-width: 460px;
+  width: 100%;
+}
+
+.sobre-wrapper {
+  position: relative;
+  width: 240px;
+  height: 155px;
+  flex-shrink: 0;
+}
+
+.sobre {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #b875ff;
+  border-radius: 6px;
+  box-shadow: 0 14px 30px rgba(216, 27, 96, 0.25);
+}
+
+.papel {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 8px;
+  height: 135px;
+  background: #fce4ec;
+  border: 2px dashed #f48fb1;
+  border-radius: 4px;
+  padding: 10px;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), height 0.65s ease;
+  z-index: 1;
+  overflow-y: auto;
+}
+
+.sobre-wrapper.abierto .papel {
+  transform: translateY(-95px);
+  height: 195px;
+  z-index: 4;
+}
+
+.contenido-papel {
+  color: #880e4f;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.oculto {
+  display: none !important;
+}
+
+.bolsillo-izq,
+.bolsillo-der,
+.bolsillo-abajo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.bolsillo-izq {
+  background: #f06292;
+  clip-path: polygon(0 0, 52% 52%, 0 100%);
+  border-radius: 6px 0 0 6px;
+}
+
+.bolsillo-der {
+  background: #240c2f;
+  clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+  border-radius: 0 6px 6px 0;
+}
+
+.bolsillo-abajo {
+  background: #f48fb1;
+  clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+  border-radius: 0 0 6px 6px;
+}
+
+.tapa {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 55%;
+  background: #491a48;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transition: transform 0.45s ease, z-index 0.45s ease;
+  z-index: 5;
+}
+
+.sobre-wrapper.abierto .tapa {
+  transform: rotateX(180deg);
+  z-index: 0;
+}
+
+.pregunta {
+  position: relative;
+  z-index: 6;
+  color: #f48fb1;
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-align: center;
+}
+
+.controles {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+}
+
+.caja-descarga,
+.continuar {
+  position: relative;
+  z-index: 6;
+  background: rgba(36, 12, 47, 0.92);
+  border: 2px solid #f48fb1;
+  border-radius: 10px;
+  padding: 0.9rem 1.25rem;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.caja-descarga p,
+.continuar p {
+  color: #fce4ec;
+  font-weight: 700;
+  margin-bottom: 0.65rem;
+}
+
+.acciones-descarga,
+.acciones-continuar {
+  display: flex;
+  gap: 0.65rem;
+  justify-content: center;
+}
+
+.controles button,
+.caja-descarga button,
+.continuar button {
+  background: #ffffff;
+  color: #d81b60;
+  border: 2px solid #d81b60;
+  padding: 0.45rem 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.controles button:hover,
+.caja-descarga button:hover,
+.continuar button:hover {
+  background: #d81b60;
+  color: #ffffff;
+}
+
+.caja-nota {
+  position: relative;
+  width: 100%;
+  background: #fce4ec;
+  color: #880e4f;
+  border: 2px solid #d81b60;
+  border-radius: 8px;
+  padding: 1rem;
+  text-align: center;
+  z-index: 6;
+}
+
+.cerrar-nota {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.6rem;
+  background: none;
+  border: none;
+  color: #d81b60;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
